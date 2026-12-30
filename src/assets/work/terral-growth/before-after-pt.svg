@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="ui-monospace, 'Geist Mono', Menlo, monospace" font-size="50">
+  <rect width="1600" height="900" fill="#202226"/>
+  <g fill="#e9eae6" font-family="'Geist', system-ui, sans-serif" font-size="60" font-weight="600">
+    <text x="120" y="165">Visitas no celular por link de praia</text>
+    <text x="120" y="240">que mostraram a previsão daquela praia</text>
+  </g>
+
+  <!-- Both tracks are the full scale: every visit. Fill width = 1360 × share. -->
+  <text x="120" y="410" fill="#a2a6ad">antes da correção · 5 de 91</text>
+  <rect x="120" y="440" width="1360" height="100" rx="12" fill="none" stroke="#4a4e56" stroke-width="2"/>
+  <rect x="120" y="440" width="75" height="100" rx="12" fill="#a2a6ad"/>
+
+  <text x="120" y="660" fill="#e9eae6">depois da correção · 37 de 37</text>
+  <rect x="120" y="690" width="1360" height="100" rx="12" fill="#2447a8" stroke="#8fa9f0" stroke-width="2"/>
+</svg>

@@ -208,6 +208,7 @@ function mdxProse(src) {
   const alts = [...src.matchAll(/\salt="([^"]*)"/g)].map((m) => m[1]).join(' ');
   return alts + ' ' + src
     .replace(/^cover:.*$/m, '') // asset path, not a claim
+    .replace(/^order:.*$/m, '') // sort key, not a claim
     .replace(/^import .*$/gm, '') // MDX imports
     .replace(/<[^>]+>/g, ' '); // JSX/HTML tags and their attributes (image widths etc.)
 }
@@ -227,6 +228,7 @@ function tsStrings(src) {
 }
 const EVIDENCE_MAP = [
   { label: 'terral', sources: ['src/content/work/terral/en.mdx', 'src/content/work/terral/pt.mdx'], evidence: 'docs/superpowers/evidence/terral.md' },
+  { label: 'terral-growth', sources: ['src/content/work/terral-growth/en.mdx', 'src/content/work/terral-growth/pt.mdx'], evidence: 'docs/superpowers/evidence/terral-growth.md' },
   { label: 'blockdaemon', sources: ['src/content/work/blockdaemon/en.mdx', 'src/content/work/blockdaemon/pt.mdx'], evidence: 'docs/superpowers/evidence/blockdaemon.md' },
   { label: 'mercado-envios', sources: ['src/content/work/mercado-envios/en.mdx', 'src/content/work/mercado-envios/pt.mdx'], evidence: 'docs/superpowers/evidence/mercado-envios.md' },
   { label: 'about', sources: ['src/data/experience.ts'], evidence: 'docs/superpowers/evidence/about.md' },
@@ -384,6 +386,33 @@ assert(aboutBlock(readFileSync(join(ROOT, 'src/i18n/en.ts'), 'utf8')) !== '', 's
 {
   const css = allFiles().filter((f) => f.endsWith('.css')).map((f) => readFileSync(f, 'utf8')).join('\n') + read('en/index.html');
   assert(/\.media[^{]*img[^{]*\{[^}]*aspect-ratio:\s*16\s*\/\s*9[^}]*\}/.test(css) && /\.media[^{]*img[^{]*\{[^}]*object-fit:\s*cover/.test(css), 'project card images: 16/9 frame with object-fit: cover');
+}
+
+// Terral growth case study
+for (const [loc, other] of [['en', 'pt'], ['pt', 'en']]) {
+  const page = `${loc}/work/terral-growth/index.html`;
+  const html = read(page);
+  assert(exists(page), `${page} exists`);
+  assert(switchesTo(html, `/${other}/work/terral-growth/`), `${page}: switcher → /${other}/work/terral-growth/`);
+  assert(hasLink(read(`${loc}/work/index.html`), [`href="/${loc}/work/terral-growth/"`]), `${loc} work index: links terral-growth`);
+  assert(!hasLink(read(`${loc}/index.html`), [`href="/${loc}/work/terral-growth/"`]), `${loc} home: no terral-growth card`);
+  assert(hasLink(html, [`href="/${loc}/work/terral/"`]), `${page}: links the Terral case study`);
+  assert(hasLink(html, ['href="https://www.instagram.com/terral.app/"']), `${page}: Instagram link`);
+  assert(!/sticker|adesivo/i.test(html), `${page}: no stickers`);
+  assert(!/<(iframe|script|img)[^>]*(instagram|cdninstagram)/i.test(html), `${page}: loads nothing from Instagram`);
+  assert(html.includes(loc === 'en' ? '37 of 37' : '37 de 37'), `${page}: states the result`);
+  assert(new RegExp(`before-after-${loc}`).test(html), `${page}: diagram in its own language`);
+}
+// Numbers drawn inside its diagrams are claims too.
+{
+  const dir = join(ROOT, 'src/assets/work/terral-growth');
+  const svgs = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.svg')) : [];
+  assert(svgs.length >= 2, `terral-growth: at least 2 SVG diagrams (found ${svgs.length})`);
+  for (const f of svgs) {
+    const text = [...readFileSync(join(dir, f), 'utf8').matchAll(/<text\b[^>]*>([\s\S]*?)<\/text>/g)].map((m) => m[1].replace(/<[^>]+>/g, ' ')).join(' ');
+    const missing = missingNumbers(text, evidenceText('docs/superpowers/evidence/terral-growth.md'));
+    assert(missing.length === 0, `terral-growth (${f}): numbers not in evidence: ${missing.join(', ')}`);
+  }
 }
 
 // Repo hygiene: local Worker runtime state must never be committed (it would be deployed from main).

@@ -1,0 +1,72 @@
+---
+title: "Finding the leaks in Terral's growth"
+summary: 'On phones, a link to a beach almost never showed that beach. How I found the leak, fixed it and measured the result, and what I built to bring people in.'
+role: 'Solo — product, design and engineering'
+period: 'October – December 2026'
+stack: ['React', 'TypeScript', 'PostHog', 'Hono', 'Node.js', 'Playwright', 'ffmpeg']
+links:
+  - label: terral.surf
+    url: https://terral.surf
+  - label: Instagram
+    url: https://www.instagram.com/terral.app/
+cover: ../../../assets/work/terral-growth/before-after-en.svg
+coverAlt: "Bar chart of mobile visits from a beach link that showed that beach's forecast: 5 of 91 before the fix, 37 of 37 after it"
+order: 2
+locale: en
+---
+
+## Context
+
+[Terral](/en/work/terral/) is a surf forecast for Florianópolis that I design, build and run alone. The audience is small, and nobody else is going to find it more users. Getting people in and giving them a reason to come back is product work, so I treat it like the rest of the product: find the problem, fix it, measure it.
+
+## The leak
+
+In December I audited an outside analytics report on Terral. Before turning it into a backlog, I checked its claims against the code and PostHog. Several were wrong. It said the beach in a link was replaced by the default top beach, and that people could share only after scrubbing the forecast. Neither was true.
+
+The check did lead to a real problem. On a phone, a link to a beach almost never showed that beach. Links opened the map tab, but the beach forecast exists only on the forecast tab. For new visitors, onboarding covered both.
+
+## The fix
+
+Beach links now open the forecast for that beach. Onboarding waits for the next normal visit, so a first-time visitor sees what they tapped on.
+
+On builds before the fix, since 1 October 2026, 5 of 91 mobile visits from a beach link showed that beach's forecast. On builds with the fix, from 6 to 30 December, it was 37 of 37. That counts every link to a beach: shares, Instagram, email and search pages.
+
+## The second leak
+
+Push alerts are a good reason to come back to a forecast, but the only way to turn them on was in settings. In Safari on an iPhone, that option did not appear at all: iOS allows web notifications only in an installed app.
+
+I moved the offer to moments when it makes sense: after someone favorites a beach, on a second visit, and the first time they open the installed app. Because an iPhone has to install Terral first, I also built an install offer and a step-by-step iPhone guide, and each install records where it came from.
+
+Nobody had turned on push in the 90 days before the audit. Since 7 December, 8 people have, 5 of them through the new prompts.
+
+For people who prefer email, there is a weekly forecast on Sunday evening, matched to their skill level and part of the island and scored by the same engine as the app. It had 33 signups in the 90 days to 30 December 2026.
+
+## Bringing people in
+
+**A composer for posts.** The composer is a private page on my phone. At the beach I tap what I see, and it writes a caption I can edit and makes a card with Terral's data. The phrases come from fixed banks I reviewed, not from AI.
+
+**A toolkit for reels.** A shot list in JSON tells a script what to film in the live app. It renders the video, the cover and the caption. Another script scans the forecast for swell worth an alert, and a Claude Code skill documents the whole process.
+
+**Cards for shared links.** When someone sends a beach to a friend, the link preview is a card rendered on the server, in the same visual identity as the Instagram cards.
+
+The reels are the more automated pipeline, but they are not what works best. Every item in Terral's top-five lists on Instagram, by views and by interactions, is a carousel: beach footage plus the composer's card. In the 30 days to 30 December 2026, posts brought 89% of interactions and reels 2.9%, and the profile link was tapped 223 times.
+
+## Results and limits
+
+- Mobile visits from a beach link that showed that beach's forecast went from 5 of 91 to 37 of 37.
+- Push went from nobody to 8 people. Two of them opted in before the new prompts shipped, so the prompts don't get credit for everyone.
+- Instagram is the largest source I can identify: 201 of 622 visitors (32%) in the 90 days to 30 December 2026. They came back on another day about as often as everyone else (25% and 22%).
+
+These are small numbers, and one person on two devices counts twice. Sharing is still weak: 9 beach shares from 7 people in the same 90 days.
+
+## Learnings
+
+- **Check the report before the backlog.** Building what the report asked for would have meant fixing problems that did not exist. Checking it led to the one that did.
+- **Fix the landing before making more traffic.** On a phone, a beach link led to the same broken first screen wherever I or anyone else posted it.
+- **Keep what I saw apart from what the model says.** At the beach I report what I see; the card shows Terral's data. When they differ, the post shows both.
+
+## Links
+
+- [terral.surf](https://terral.surf)
+- [Terral on Instagram](https://www.instagram.com/terral.app/)
+- [Terral case study](/en/work/terral/)
