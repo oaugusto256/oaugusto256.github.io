@@ -424,6 +424,19 @@ for (const f of allFiles(join(DIST, 'video'))) {
   const limit = f.endsWith('.mp4') ? 1.5 * 1024 * 1024 : 100 * 1024;
   assert(/\.(mp4|jpg)$/.test(f) && statSync(f).size < limit, `${f.slice(DIST.length + 1)}: under ${limit / 1024} KB (got ${Math.round(statSync(f).size / 1024)} KB)`);
 }
+// Terral page after the December refresh: new figures, no old ones, linked both ways.
+for (const [loc, sessions, oldSessions, spanish] of [['en', '2,193', '1,330', 'Spanish'], ['pt', '2.193', '1.330', 'espanhol']]) {
+  const page = `${loc}/work/terral/index.html`;
+  const html = read(page);
+  const text = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ');
+  assert(hasLink(html, [`href="/${loc}/work/terral-growth/"`]), `${page}: links the growth case study`);
+  assert(hasLink(html, ['href="https://www.instagram.com/terral.app/"']), `${page}: Instagram link`);
+  assert(!/sticker|adesivo/i.test(html), `${page}: no stickers`);
+  assert(!/<(iframe|script|img)[^>]*(instagram|cdninstagram)/i.test(html), `${page}: loads nothing from Instagram`);
+  for (const n of ['622', sessions]) assert(numberTokens(text).includes(n), `${page}: states ${n}`);
+  for (const n of ['383', oldSessions]) assert(!numberTokens(text).includes(n), `${page}: old figure ${n} is gone`);
+  assert(text.includes(spanish), `${page}: mentions ${spanish}`);
+}
 // Numbers drawn inside its diagrams are claims too.
 {
   const dir = join(ROOT, 'src/assets/work/terral-growth');
