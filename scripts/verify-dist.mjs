@@ -400,7 +400,14 @@ for (const [loc, other] of [['en', 'pt'], ['pt', 'en']]) {
   assert(hasLink(html, ['href="https://www.instagram.com/terral.app/"']), `${page}: Instagram link`);
   assert(!/sticker|adesivo/i.test(html), `${page}: no stickers`);
   assert(!/<(iframe|script|img)[^>]*(instagram|cdninstagram)/i.test(html), `${page}: loads nothing from Instagram`);
-  assert(html.includes(loc === 'en' ? '37 of 37' : '37 de 37'), `${page}: states the result`);
+  // Checked as pairs: "14 of 91" would pass the token check, because 14 and 91 are both in the evidence.
+  const chart = readFileSync(join(ROOT, `src/assets/work/terral-growth/before-after-${loc}.svg`), 'utf8');
+  const [before, after] = loc === 'en' ? ['5 of 91', '37 of 37'] : ['5 de 91', '37 de 37'];
+  for (const [where, text] of [['page', html], ['diagram', chart]]) {
+    const pairs = [...new Set(text.match(/\b\d+ (?:of|de) (?:91|37)\b/g) ?? [])].sort();
+    assert(JSON.stringify(pairs) === JSON.stringify([after, before].sort()), `${page}: ${where} states ${before} and ${after}, nothing else (got ${pairs.join(', ')})`);
+  }
+  assert(html.includes(loc === 'en' ? 'The line under the beach name is my verdict too' : 'A frase abaixo do nome da praia também é minha'), `${page}: composer caption says whose verdict is on the card`);
   assert(new RegExp(`before-after-${loc}`).test(html), `${page}: diagram in its own language`);
   // Reels: click to play, nothing downloaded before the click, every file really there.
   const videos = [...html.matchAll(/<video\b[^>]*>[\s\S]*?<\/video>/g)].map((m) => m[0]);
