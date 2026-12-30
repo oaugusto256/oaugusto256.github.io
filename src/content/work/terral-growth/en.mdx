@@ -15,6 +15,12 @@ order: 2
 locale: en
 ---
 
+import { Image } from 'astro:assets';
+import ReelVideo from '../../../components/work/ReelVideo.astro';
+import composerCard from '../../../assets/work/terral-growth/composer-card.jpg';
+import composerOptions from '../../../assets/work/terral-growth/composer-options.jpg';
+import pipeline from '../../../assets/work/terral-growth/pipeline-en.svg';
+
 ## Context
 
 [Terral](/en/work/terral/) is a surf forecast for Florianópolis that I design, build and run alone. The audience is small, and nobody else is going to find it more users. Getting people in and giving them a reason to come back is product work, so I treat it like the rest of the product: find the problem, fix it, measure it.
@@ -37,6 +43,10 @@ Push alerts are a good reason to come back to a forecast, but the only way to tu
 
 I moved the offer to moments when it makes sense: after someone favorites a beach, on a second visit, and the first time they open the installed app. Because an iPhone has to install Terral first, I also built an install offer and a step-by-step iPhone guide, and each install records where it came from.
 
+<ReelVideo name="iphone-install" label="Reel in Portuguese: how to install Terral on an iPhone and turn on alerts">
+  A reel in Portuguese that shows how to install Terral on an iPhone, from the share menu to the first alert prompt.
+</ReelVideo>
+
 Nobody had turned on push in the 90 days before the audit. Since 7 December, 8 people have, 5 of them through the new prompts.
 
 For people who prefer email, there is a weekly forecast on Sunday evening, matched to their skill level and part of the island and scored by the same engine as the app. It had 33 signups in the 90 days to 30 December 2026.
@@ -45,7 +55,27 @@ For people who prefer email, there is a weekly forecast on Sunday evening, match
 
 **A composer for posts.** The composer is a private page on my phone. At the beach I tap what I see, and it writes a caption I can edit and makes a card with Terral's data. The phrases come from fixed banks I reviewed, not from AI.
 
+<figure class="shots">
+  <Image src={composerOptions} alt="The composer, in Portuguese: buttons for sets, wave, shape, water, wind and sky, with offshore and light selected for wind" widths={[390, 780]} sizes="(min-width: 768px) 21rem, 50vw" />
+  <Image src={composerCard} alt="The card the composer made for Morro das Pedras Costão, in Portuguese, with Terral's swell, energy, wind, tide and best window; the wind is marked as cross-shore" widths={[390, 780]} sizes="(min-width: 768px) 21rem, 50vw" />
+  <figcaption>Left, what I saw at the beach: light offshore wind. Right, what Terral's model said: stronger wind, cross-shore. The two can differ, so the post keeps them separate instead of correcting one with the other.</figcaption>
+</figure>
+
 **A toolkit for reels.** A shot list in JSON tells a script what to film in the live app. It renders the video, the cover and the caption. Another script scans the forecast for swell worth an alert, and a Claude Code skill documents the whole process.
+
+<figure>
+  <Image src={pipeline} alt="Diagram of the reels pipeline: a script looks for swell alerts in the forecast, a JSON shot list says what to film, the capture films the live app, the render makes the video, cover and caption, and I publish the post by hand" />
+  <figcaption>From forecast to reel. Publishing is always manual.</figcaption>
+</figure>
+
+<div class="reels">
+  <ReelVideo name="swell-alert" label="Reel in Portuguese: swell alert for two mornings in December">
+    A swell alert in Portuguese: which mornings look good, at which beaches, and when the wind turns.
+  </ReelVideo>
+  <ReelVideo name="phone-desktop" label="Reel in Portuguese: the same Terral ranking on a phone and on a computer">
+    A reel in Portuguese about the app itself: the same ranking on a phone and on a computer.
+  </ReelVideo>
+</div>
 
 **Cards for shared links.** When someone sends a beach to a friend, the link preview is a card rendered on the server, in the same visual identity as the Instagram cards.
 

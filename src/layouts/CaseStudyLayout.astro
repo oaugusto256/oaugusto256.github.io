@@ -109,6 +109,9 @@ const coverSizing = cover.format === 'svg' ? {} : { widths: [640, 960, 1280, 160
     align-items: center;
     gap: var(--space-1);
   }
+  .facts a + a {
+    margin-left: var(--space-4);
+  }
   .cover {
     width: 100%;
     height: auto;
@@ -151,6 +154,19 @@ const coverSizing = cover.format === 'svg' ? {} : { widths: [640, 960, 1280, 160
   }
   .prose :global(figure.shots figcaption) {
     grid-column: 1 / -1;
+  }
+  .prose :global(.reels) {
+    display: grid;
+    gap: var(--space-6) var(--space-4);
+    margin: var(--space-10) 0;
+  }
+  .prose :global(.reels figure) {
+    margin: 0;
+  }
+  @media (min-width: 48rem) {
+    .prose :global(.reels) {
+      grid-template-columns: 1fr 1fr;
+    }
   }
   .prose :global(figcaption) {
     margin-top: var(--space-2);

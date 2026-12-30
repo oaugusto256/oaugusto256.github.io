@@ -402,6 +402,27 @@ for (const [loc, other] of [['en', 'pt'], ['pt', 'en']]) {
   assert(!/<(iframe|script|img)[^>]*(instagram|cdninstagram)/i.test(html), `${page}: loads nothing from Instagram`);
   assert(html.includes(loc === 'en' ? '37 of 37' : '37 de 37'), `${page}: states the result`);
   assert(new RegExp(`before-after-${loc}`).test(html), `${page}: diagram in its own language`);
+  // Reels: click to play, nothing downloaded before the click, every file really there.
+  const videos = [...html.matchAll(/<video\b[^>]*>[\s\S]*?<\/video>/g)].map((m) => m[0]);
+  assert(videos.length === 3, `${page}: 3 reels (found ${videos.length})`);
+  for (const v of videos) {
+    const tag = v.match(/<video\b[^>]*>/)[0];
+    for (const attr of [' controls', ' muted', ' playsinline', ' preload="none"', ' poster="/', ' aria-label="']) {
+      assert(tag.includes(attr), `${page}: <video> has${attr}`);
+    }
+    assert(!/\sautoplay/.test(tag), `${page}: <video> does not autoplay`);
+    const files = [...v.matchAll(/\s(?:src|poster)="([^"]+)"/g)].map((m) => m[1]);
+    assert(files.some((f) => f.endsWith('.mp4')) && files.some((f) => f.endsWith('.jpg')), `${page}: <video> has an mp4 source and a jpg poster`);
+    for (const f of files) assert(exists(f), `${page}: ${f} exists in dist`);
+  }
+  const srcs = [...html.matchAll(/<img\b[^>]*>/g)].map((m) => m[0].match(/\ssrc="([^"]*)"/)?.[1] ?? '');
+  for (const name of [`pipeline-${loc}`, 'composer-options', 'composer-card']) {
+    assert(srcs.some((src) => src.includes(name)), `${page}: shows ${name}`);
+  }
+}
+for (const f of allFiles(join(DIST, 'video'))) {
+  const limit = f.endsWith('.mp4') ? 1.5 * 1024 * 1024 : 100 * 1024;
+  assert(/\.(mp4|jpg)$/.test(f) && statSync(f).size < limit, `${f.slice(DIST.length + 1)}: under ${limit / 1024} KB (got ${Math.round(statSync(f).size / 1024)} KB)`);
 }
 // Numbers drawn inside its diagrams are claims too.
 {

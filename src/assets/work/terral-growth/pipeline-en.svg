@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1040" viewBox="0 0 1000 1040" font-family="ui-monospace, 'Geist Mono', Menlo, monospace" font-size="34">
+  <rect width="1000" height="1040" fill="#202226"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8fa9f0"/></marker>
+  </defs>
+  <rect x="60" y="55" width="880" height="146" rx="12" fill="none" stroke="#4a4e56" stroke-width="2"/>
+  <text x="100" y="117" fill="#e9eae6" font-family="'Geist', system-ui, sans-serif" font-size="46" font-weight="600">Forecast</text>
+  <text x="100" y="169" fill="#a2a6ad">a script looks for swell alerts</text>
+  <line x1="500" y1="205" x2="500" y2="247" stroke="#8fa9f0" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="60" y="251" width="880" height="146" rx="12" fill="none" stroke="#4a4e56" stroke-width="2"/>
+  <text x="100" y="313" fill="#e9eae6" font-family="'Geist', system-ui, sans-serif" font-size="46" font-weight="600">Shot list</text>
+  <text x="100" y="365" fill="#a2a6ad">JSON: what to film, in order</text>
+  <line x1="500" y1="401" x2="500" y2="443" stroke="#8fa9f0" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="60" y="447" width="880" height="146" rx="12" fill="none" stroke="#4a4e56" stroke-width="2"/>
+  <text x="100" y="509" fill="#e9eae6" font-family="'Geist', system-ui, sans-serif" font-size="46" font-weight="600">Capture</text>
+  <text x="100" y="561" fill="#a2a6ad">films the live app</text>
+  <line x1="500" y1="597" x2="500" y2="639" stroke="#8fa9f0" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="60" y="643" width="880" height="146" rx="12" fill="none" stroke="#4a4e56" stroke-width="2"/>
+  <text x="100" y="705" fill="#e9eae6" font-family="'Geist', system-ui, sans-serif" font-size="46" font-weight="600">Render</text>
+  <text x="100" y="757" fill="#a2a6ad">video, cover and caption</text>
+  <line x1="500" y1="793" x2="500" y2="835" stroke="#8fa9f0" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="60" y="839" width="880" height="146" rx="12" fill="none" stroke="#a2a6ad" stroke-width="2" stroke-dasharray="10 8"/>
+  <text x="100" y="901" fill="#e9eae6" font-family="'Geist', system-ui, sans-serif" font-size="46" font-weight="600">Post</text>
+  <text x="100" y="953" fill="#a2a6ad">manual: I publish it myself</text>
+</svg>
