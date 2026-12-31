@@ -7,8 +7,10 @@ stack: ['React', 'TypeScript', 'Vite', 'MapLibre GL JS', 'TanStack Query', 'Zust
 links:
   - label: terral.surf
     url: https://terral.surf
+  - label: Instagram
+    url: https://www.instagram.com/terral.app/
 cover: ../../../assets/work/terral/desktop-overview.jpg
-coverAlt: 'Terral on desktop: conditions and the best beach right now on the left, a map of Florianópolis with every surf beach on the right'
+coverAlt: 'Terral on desktop: conditions and the best beach right now on the left, a map of Florianópolis with every surf beach in the middle, the beach ranking with the reasons on the right'
 order: 1
 locale: en
 ---
@@ -34,18 +36,18 @@ A solo project, started in April 2026. I own all of it: product definition, desi
 - **The answer first.** The app opens on the best beach right now and why, not on a chart. The map and the full ranking are one tap away.
 - **Show the reasoning.** Every beach gets a score from 0 to 100, and every factor behind it is on screen. Surfers trust a recommendation they can check against what they know.
 - **Terral, maral, cruzado.** Wind is classified per beach as offshore, onshore or cross, based on the beach's orientation. It is the signal local surfers care about most, so it gets its own badge and map layer.
-- **Plan ahead.** A time slider over the next 72 hours, forecast charts per beach, and a best-window finder that scans every beach and daylight hour (05:30–18:30) and surfaces the top 3 beach-and-time combinations.
+- **Plan ahead.** A time slider and per-beach forecasts with the best times over the next 7 days, and a best-window finder that scans every beach and daylight hour (05:30–18:30) and surfaces the top 3 beach-and-time combinations.
 - **Personal without an account.** Skill level, preferred break types, home neighborhood and favorites stay on the device and shape the ranking.
-- **Portuguese and English** from day one.
+- **Portuguese and English** from day one, Spanish added later.
 
 <figure>
-  <Image src={beachDetail} alt="Terral beach detail on desktop: a compass rose comparing the current swell and wind with the beach's ideal directions, next to the score and the reasons behind it" widths={[720, 1080, 1440]} sizes="(min-width: 768px) 44rem, 100vw" />
+  <Image src={beachDetail} alt="Terral beach detail on desktop: a compass rose comparing the current swell and wind with the beach's ideal directions, next to the score, a short verdict and the readings behind it" widths={[720, 1080, 1440]} sizes="(min-width: 768px) 44rem, 100vw" />
   <figcaption>Beach detail: current swell and wind against the beach's ideal window, with the reasons behind the score.</figcaption>
 </figure>
 
 <figure class="shots">
-  <Image src={mobileConditions} alt="Terral on a phone: today's conditions, the best beach to surf right now and the ranking of other beaches" widths={[390, 780]} sizes="(min-width: 768px) 21rem, 50vw" />
-  <Image src={mobileMap} alt="Terral on a phone: map of Florianópolis island with every surf beach marked" widths={[390, 780]} sizes="(min-width: 768px) 21rem, 50vw" />
+  <Image src={mobileConditions} alt="Terral on a phone: today's conditions and the best beach to surf right now, with its score and the reasons" widths={[390, 780]} sizes="(min-width: 768px) 21rem, 50vw" />
+  <Image src={mobileMap} alt="Terral on a phone: map of Florianópolis island with its surf beaches marked" widths={[390, 780]} sizes="(min-width: 768px) 21rem, 50vw" />
   <figcaption>On a phone: the answer first, the map one tap away.</figcaption>
 </figure>
 
@@ -72,7 +74,9 @@ A solo project, started in April 2026. I own all of it: product definition, desi
 
 ## Results & evidence
 
-Terral is live in beta at terral.surf. Over the 90 days to 22 November 2026, PostHog counted 383 unique visitors and 1,330 sessions, with sessions lasting about 4 minutes on average. The most selected beaches were Campeche Palanque, Praia do Matadeiro and Morro das Pedras.
+Terral is live in beta at terral.surf. Over the 90 days to 30 December 2026, PostHog counted 622 unique visitors and 2,193 sessions, with sessions lasting about 3 min 40 s on average. The most selected beaches were Campeche Palanque, Praia do Matadeiro and Joaquina Costão.
+
+How people find Terral, and where I was losing them, is its own case study: [Finding the leaks in Terral's growth](/en/work/terral-growth/).
 
 ## Learnings
 
@@ -83,3 +87,4 @@ Terral is live in beta at terral.surf. Over the 90 days to 22 November 2026, Pos
 ## Links
 
 - [terral.surf](https://terral.surf)
+- [Terral on Instagram](https://www.instagram.com/terral.app/)

@@ -1,0 +1,32 @@
+---
+interface Props {
+  name: 'swell-alert' | 'iphone-install' | 'phone-desktop';
+  /** What the video shows, for screen readers. The caption goes in the slot. */
+  label: string;
+}
+
+const { name, label } = Astro.props;
+const base = `/video/terral-growth/${name}`;
+---
+
+<figure class="reel">
+  <video controls muted playsinline preload="none" width="540" height="960" poster={`${base}.jpg`} aria-label={label}>
+    <source src={`${base}.mp4`} type="video/mp4" />
+  </video>
+  <figcaption><slot /></figcaption>
+</figure>
+
+<style>
+  .reel {
+    max-width: 20rem;
+  }
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    border-radius: var(--radius-media);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-dark);
+  }
+</style>

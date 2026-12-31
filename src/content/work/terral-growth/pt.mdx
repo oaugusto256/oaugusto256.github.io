@@ -1,0 +1,102 @@
+---
+title: 'Encontrando os vazamentos no crescimento do Terral'
+summary: 'No celular, um link de praia quase nunca mostrava aquela praia. Como encontrei o vazamento, corrigi e medi o resultado, e o que construí para trazer mais gente.'
+role: 'Solo — produto, design e engenharia'
+period: 'outubro – dezembro de 2026'
+stack: ['React', 'TypeScript', 'PostHog', 'Hono', 'Node.js', 'Playwright', 'ffmpeg']
+links:
+  - label: terral.surf
+    url: https://terral.surf
+  - label: Instagram
+    url: https://www.instagram.com/terral.app/
+cover: ../../../assets/work/terral-growth/before-after-pt.svg
+coverAlt: 'Gráfico de barras das visitas no celular por link de praia que mostraram a previsão daquela praia: 5 de 91 antes da correção, 37 de 37 depois'
+order: 2
+locale: pt
+---
+
+import { Image } from 'astro:assets';
+import ReelVideo from '../../../components/work/ReelVideo.astro';
+import composerCard from '../../../assets/work/terral-growth/composer-card.jpg';
+import composerOptions from '../../../assets/work/terral-growth/composer-options.jpg';
+import pipeline from '../../../assets/work/terral-growth/pipeline-pt.svg';
+
+## Contexto
+
+O [Terral](/pt/work/terral/) é uma previsão de surf para Florianópolis que eu desenho, construo e mantenho por conta própria. O público é pequeno, e ninguém mais vai trazer usuários por mim. Fazer as pessoas chegarem e terem motivo para voltar é trabalho de produto, então trato como o resto do produto: achar o problema, corrigir e medir.
+
+## O vazamento
+
+Em dezembro auditei um relatório externo de analytics sobre o Terral. Antes de transformá-lo em backlog, conferi as afirmações no código e no PostHog. Várias estavam erradas. Ele dizia que a praia do link era trocada pela melhor praia padrão, e que só dava para compartilhar depois de arrastar a previsão no tempo. Nenhuma das duas era verdade.
+
+A conferência levou a um problema real. No celular, um link de praia quase nunca mostrava aquela praia. Os links abriam a aba do mapa, mas a previsão da praia só existe na aba de previsão. Para quem chegava pela primeira vez, o onboarding cobria as duas.
+
+## A correção
+
+Agora o link de praia abre a previsão daquela praia. O onboarding espera a próxima visita normal, então quem chega pela primeira vez vê aquilo em que tocou.
+
+Nas versões antes da correção, desde 1 de outubro de 2026, 5 de 91 visitas no celular por link de praia mostraram a previsão daquela praia. Nas versões com a correção, de 6 a 30 de dezembro, foram 37 de 37. A conta inclui todo link de praia: compartilhamentos, Instagram, e-mail e páginas de busca.
+
+## O segundo vazamento
+
+Alerta push é um bom motivo para voltar a uma previsão, mas o único jeito de ativar ficava nas configurações. No Safari do iPhone, a opção nem aparecia: o iOS só permite notificações web em app instalado.
+
+Levei a oferta para momentos em que ela faz sentido: depois que a pessoa favorita uma praia, na segunda visita e na primeira vez que abre o app instalado. Como no iPhone é preciso instalar o Terral antes, também criei uma oferta de instalação e um passo a passo para iPhone, e cada instalação registra de onde veio.
+
+<ReelVideo name="iphone-install" label="Reel: como instalar o Terral no iPhone e ativar os alertas">
+  Reel que mostra como instalar o Terral no iPhone, do menu de compartilhar ao primeiro convite de alerta.
+</ReelVideo>
+
+Ninguém tinha ativado o push nos 90 dias antes da auditoria. Desde 7 de dezembro, 8 pessoas ativaram, 5 delas pelos novos convites.
+
+Para quem prefere e-mail, há uma previsão semanal no domingo à noite, de acordo com o nível e a região da ilha de cada pessoa, com o mesmo motor de pontuação do app. Foram 33 inscrições nos 90 dias até 30 de dezembro de 2026.
+
+## Trazendo gente
+
+**Um compositor de posts.** O compositor é uma página privada no meu celular. Na praia, toco no que estou vendo, e ele escreve uma legenda que posso editar e gera um card com os dados do Terral. As frases vêm de bancos fixos que eu revisei, não de IA.
+
+<figure class="shots">
+  <Image src={composerOptions} alt="O compositor: botões de série, onda, formação, mar, vento e céu, com terral e fraco selecionados no vento" widths={[390, 780]} sizes="(min-width: 768px) 21rem, 50vw" />
+  <Image src={composerCard} alt="O card que o compositor gerou para o Morro das Pedras Costão, com ondulação, energia, vento, maré e melhor janela do Terral; o vento aparece como lateral" widths={[390, 780]} sizes="(min-width: 768px) 21rem, 50vw" />
+  <figcaption>À esquerda, o que eu vi na praia: vento terral fraco. À direita, o card com os dados do Terral: vento mais forte e lateral. A frase abaixo do nome da praia também é minha, um dos botões em que toquei. Os dois podem diferir, então o post mantém cada um no seu lugar em vez de corrigir um pelo outro.</figcaption>
+</figure>
+
+**Um kit para reels.** Um roteiro em JSON diz a um script o que filmar no app ao vivo. Ele gera o vídeo, a capa e a legenda. Outro script procura na previsão ondulações que merecem alerta, e uma skill do Claude Code documenta o processo todo.
+
+<figure>
+  <Image src={pipeline} alt="Diagrama do processo dos reels: um script procura alertas de swell na previsão, um roteiro em JSON diz o que filmar, a captura filma o app ao vivo, a renderização gera o vídeo, a capa e a legenda, e eu publico o post à mão" />
+  <figcaption>Da previsão ao reel. A publicação é sempre manual.</figcaption>
+</figure>
+
+<div class="reels">
+  <ReelVideo name="swell-alert" label="Reel: alerta de swell para duas manhãs de dezembro">
+    Um alerta de swell: quais manhãs parecem boas, em quais praias e quando o vento vira.
+  </ReelVideo>
+  <ReelVideo name="phone-desktop" label="Reel: o mesmo ranking do Terral no celular e no computador">
+    Um reel sobre o próprio app: o mesmo ranking no celular e no computador.
+  </ReelVideo>
+</div>
+
+**Cards para links compartilhados.** Quando alguém manda uma praia para um amigo, a prévia do link é um card gerado no servidor, com a mesma identidade visual dos cards do Instagram.
+
+Os reels são o processo mais automatizado, mas não são o que funciona melhor. Todos os itens das listas de cinco conteúdos mais fortes do Terral no Instagram, por visualizações e por interações, são carrosséis: imagens da praia mais o card do compositor. Nos 30 dias até 30 de dezembro de 2026, os posts trouxeram 89% das interações e os reels 2,9%, e o link do perfil recebeu 223 toques.
+
+## Resultados e limites
+
+- As visitas no celular por link de praia que mostraram a previsão daquela praia foram de 5 de 91 para 37 de 37.
+- O push saiu de ninguém para 8 pessoas. Duas delas ativaram antes de os novos convites irem ao ar, então o mérito não é todo dos convites.
+- O Instagram é a maior origem que consigo identificar: 201 de 622 visitantes (32%) nos 90 dias até 30 de dezembro de 2026. Eles voltaram em outro dia quase com a mesma frequência que os demais (25% e 22%).
+
+São números pequenos, e uma pessoa com dois aparelhos conta duas vezes. O compartilhamento ainda é fraco: 9 compartilhamentos de praia, feitos por 7 pessoas, nos mesmos 90 dias.
+
+## Aprendizados
+
+- **Conferir o relatório antes do backlog.** Construir o que o relatório pedia seria corrigir alguns problemas que não existiam. Conferir levou ao que existia.
+- **Arrumar a chegada antes de gerar mais tráfego.** No celular, um link de praia levava à mesma primeira tela quebrada, não importava onde eu ou outra pessoa o publicasse.
+- **Separar o que eu vi do que o modelo diz.** Na praia eu relato o que vejo; os números do card são do Terral. Quando os dois diferem, o post mostra os dois.
+
+## Links
+
+- [terral.surf](https://terral.surf)
+- [Terral no Instagram](https://www.instagram.com/terral.app/)
+- [Estudo de caso do Terral](/pt/work/terral/)

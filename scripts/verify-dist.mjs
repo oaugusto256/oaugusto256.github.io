@@ -208,6 +208,7 @@ function mdxProse(src) {
   const alts = [...src.matchAll(/\salt="([^"]*)"/g)].map((m) => m[1]).join(' ');
   return alts + ' ' + src
     .replace(/^cover:.*$/m, '') // asset path, not a claim
+    .replace(/^order:.*$/m, '') // sort key, not a claim
     .replace(/^import .*$/gm, '') // MDX imports
     .replace(/<[^>]+>/g, ' '); // JSX/HTML tags and their attributes (image widths etc.)
 }
@@ -227,6 +228,7 @@ function tsStrings(src) {
 }
 const EVIDENCE_MAP = [
   { label: 'terral', sources: ['src/content/work/terral/en.mdx', 'src/content/work/terral/pt.mdx'], evidence: 'docs/superpowers/evidence/terral.md' },
+  { label: 'terral-growth', sources: ['src/content/work/terral-growth/en.mdx', 'src/content/work/terral-growth/pt.mdx'], evidence: 'docs/superpowers/evidence/terral-growth.md' },
   { label: 'blockdaemon', sources: ['src/content/work/blockdaemon/en.mdx', 'src/content/work/blockdaemon/pt.mdx'], evidence: 'docs/superpowers/evidence/blockdaemon.md' },
   { label: 'mercado-envios', sources: ['src/content/work/mercado-envios/en.mdx', 'src/content/work/mercado-envios/pt.mdx'], evidence: 'docs/superpowers/evidence/mercado-envios.md' },
   { label: 'about', sources: ['src/data/experience.ts'], evidence: 'docs/superpowers/evidence/about.md' },
@@ -384,6 +386,74 @@ assert(aboutBlock(readFileSync(join(ROOT, 'src/i18n/en.ts'), 'utf8')) !== '', 's
 {
   const css = allFiles().filter((f) => f.endsWith('.css')).map((f) => readFileSync(f, 'utf8')).join('\n') + read('en/index.html');
   assert(/\.media[^{]*img[^{]*\{[^}]*aspect-ratio:\s*16\s*\/\s*9[^}]*\}/.test(css) && /\.media[^{]*img[^{]*\{[^}]*object-fit:\s*cover/.test(css), 'project card images: 16/9 frame with object-fit: cover');
+}
+
+// Terral growth case study
+for (const [loc, other] of [['en', 'pt'], ['pt', 'en']]) {
+  const page = `${loc}/work/terral-growth/index.html`;
+  const html = read(page);
+  assert(exists(page), `${page} exists`);
+  assert(switchesTo(html, `/${other}/work/terral-growth/`), `${page}: switcher → /${other}/work/terral-growth/`);
+  assert(hasLink(read(`${loc}/work/index.html`), [`href="/${loc}/work/terral-growth/"`]), `${loc} work index: links terral-growth`);
+  assert(!hasLink(read(`${loc}/index.html`), [`href="/${loc}/work/terral-growth/"`]), `${loc} home: no terral-growth card`);
+  assert(hasLink(html, [`href="/${loc}/work/terral/"`]), `${page}: links the Terral case study`);
+  assert(hasLink(html, ['href="https://www.instagram.com/terral.app/"']), `${page}: Instagram link`);
+  assert(!/sticker|adesivo/i.test(html), `${page}: no stickers`);
+  assert(!/<(iframe|script|img)[^>]*(instagram|cdninstagram)/i.test(html), `${page}: loads nothing from Instagram`);
+  // Checked as pairs: "14 of 91" would pass the token check, because 14 and 91 are both in the evidence.
+  const chart = readFileSync(join(ROOT, `src/assets/work/terral-growth/before-after-${loc}.svg`), 'utf8');
+  const [before, after] = loc === 'en' ? ['5 of 91', '37 of 37'] : ['5 de 91', '37 de 37'];
+  for (const [where, text] of [['page', html], ['diagram', chart]]) {
+    const pairs = [...new Set(text.match(/\b\d+ (?:of|de) (?:91|37)\b/g) ?? [])].sort();
+    assert(JSON.stringify(pairs) === JSON.stringify([after, before].sort()), `${page}: ${where} states ${before} and ${after}, nothing else (got ${pairs.join(', ')})`);
+  }
+  assert(html.includes(loc === 'en' ? 'The line under the beach name is my verdict too' : 'A frase abaixo do nome da praia também é minha'), `${page}: composer caption says whose verdict is on the card`);
+  assert(new RegExp(`before-after-${loc}`).test(html), `${page}: diagram in its own language`);
+  // Reels: click to play, nothing downloaded before the click, every file really there.
+  const videos = [...html.matchAll(/<video\b[^>]*>[\s\S]*?<\/video>/g)].map((m) => m[0]);
+  assert(videos.length === 3, `${page}: 3 reels (found ${videos.length})`);
+  for (const v of videos) {
+    const tag = v.match(/<video\b[^>]*>/)[0];
+    for (const attr of [' controls', ' muted', ' playsinline', ' preload="none"', ' poster="/', ' aria-label="']) {
+      assert(tag.includes(attr), `${page}: <video> has${attr}`);
+    }
+    assert(!/\sautoplay/.test(tag), `${page}: <video> does not autoplay`);
+    const files = [...v.matchAll(/\s(?:src|poster)="([^"]+)"/g)].map((m) => m[1]);
+    assert(files.some((f) => f.endsWith('.mp4')) && files.some((f) => f.endsWith('.jpg')), `${page}: <video> has an mp4 source and a jpg poster`);
+    for (const f of files) assert(exists(f), `${page}: ${f} exists in dist`);
+  }
+  const srcs = [...html.matchAll(/<img\b[^>]*>/g)].map((m) => m[0].match(/\ssrc="([^"]*)"/)?.[1] ?? '');
+  for (const name of [`pipeline-${loc}`, 'composer-options', 'composer-card']) {
+    assert(srcs.some((src) => src.includes(name)), `${page}: shows ${name}`);
+  }
+}
+for (const f of allFiles(join(DIST, 'video'))) {
+  const limit = f.endsWith('.mp4') ? 1.5 * 1024 * 1024 : 100 * 1024;
+  assert(/\.(mp4|jpg)$/.test(f) && statSync(f).size < limit, `${f.slice(DIST.length + 1)}: under ${limit / 1024} KB (got ${Math.round(statSync(f).size / 1024)} KB)`);
+}
+// Terral page after the December refresh: new figures, no old ones, linked both ways.
+for (const [loc, sessions, oldSessions, spanish] of [['en', '2,193', '1,330', 'Spanish'], ['pt', '2.193', '1.330', 'espanhol']]) {
+  const page = `${loc}/work/terral/index.html`;
+  const html = read(page);
+  const text = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ');
+  assert(hasLink(html, [`href="/${loc}/work/terral-growth/"`]), `${page}: links the growth case study`);
+  assert(hasLink(html, ['href="https://www.instagram.com/terral.app/"']), `${page}: Instagram link`);
+  assert(!/sticker|adesivo/i.test(html), `${page}: no stickers`);
+  assert(!/<(iframe|script|img)[^>]*(instagram|cdninstagram)/i.test(html), `${page}: loads nothing from Instagram`);
+  for (const n of ['622', sessions]) assert(numberTokens(text).includes(n), `${page}: states ${n}`);
+  for (const n of ['383', oldSessions]) assert(!numberTokens(text).includes(n), `${page}: old figure ${n} is gone`);
+  assert(text.includes(spanish), `${page}: mentions ${spanish}`);
+}
+// Numbers drawn inside its diagrams are claims too.
+{
+  const dir = join(ROOT, 'src/assets/work/terral-growth');
+  const svgs = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.svg')) : [];
+  assert(svgs.length >= 2, `terral-growth: at least 2 SVG diagrams (found ${svgs.length})`);
+  for (const f of svgs) {
+    const text = [...readFileSync(join(dir, f), 'utf8').matchAll(/<text\b[^>]*>([\s\S]*?)<\/text>/g)].map((m) => m[1].replace(/<[^>]+>/g, ' ')).join(' ');
+    const missing = missingNumbers(text, evidenceText('docs/superpowers/evidence/terral-growth.md'));
+    assert(missing.length === 0, `terral-growth (${f}): numbers not in evidence: ${missing.join(', ')}`);
+  }
 }
 
 // Repo hygiene: local Worker runtime state must never be committed (it would be deployed from main).
